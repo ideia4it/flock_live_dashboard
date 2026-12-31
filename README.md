@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/flock.svg" width="112" alt="Flock origami bird"></p>
+
 # Flock LiveDashboard
 
 [![CI](https://github.com/ideia4it/flock_live_dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/ideia4it/flock_live_dashboard/actions/workflows/ci.yml)
@@ -5,6 +7,10 @@
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ideia4it/flock_live_dashboard/blob/main/LICENSE)
 
 A read-only Phoenix LiveDashboard page for [Flock](https://github.com/ideia4it/flock). See which nodes are ready, where workers are running and how much declared weight each node carries. The standard dashboard refresh interval controls polling.
+
+![Phoenix LiveDashboard showing Flock on three local BEAM nodes with nine workers each](assets/dashboard.png)
+
+Captured from a running Phoenix LiveDashboard with three local BEAM nodes, PostgreSQL 18 and 27 sample GenServers. Each node runs nine workers. The expanded third node carries 45 of the 135 weight units, including the only Recovery worker. [View the mobile layout](assets/dashboard-mobile.png).
 
 ## Installation
 
@@ -41,6 +47,8 @@ Start the application and open **Flock** in LiveDashboard. Changing the selected
 - **Ready nodes** counts distinct visible BEAM nodes with a ready coordinator. A draining coordinator stays visible.
 - **Total weight** sums declared worker weights. It estimates relative load rather than measuring CPU or memory.
 - **Incoming transfers** counts staged handoffs waiting to complete.
+- **Cluster topology** shows the shared PostgreSQL lock service and the visible coordinators. Each colored dot represents one worker. Hover over a dot to see its module. Each node shows up to 36 dots and a count for the rest. The lines represent logical coordination. They do not measure network links or database health.
+- **Node details** open when you select a node card with a click, tap or keyboard. Compare module counts, the node's share of cluster weight and incoming transfers. Details follow each refresh without extra queries. Select the card again to close it. If the node disappears or becomes unavailable, the panel closes automatically.
 - **Worker distribution** groups each coordinator's active workers by their child start module. The busiest row fills its bar. Share uses the cluster worker total as its denominator.
 - **Worker types** gives exact module counts per coordinator. The page never requests keys, PIDs, child arguments or snapshots of worker state.
 
