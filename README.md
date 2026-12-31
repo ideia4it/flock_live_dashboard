@@ -21,7 +21,7 @@ The selected application node must provide `Flock.Metrics.snapshot/1`. The page 
 ```elixir
 defp deps do
   [
-    {:ex_flock, "~> 0.1.0"},
+    {:flock_otp, "~> 0.1.0"},
     {:flock_live_dashboard, "~> 0.1.0"}
   ]
 end
@@ -54,7 +54,7 @@ Start the application and open **Flock** in LiveDashboard. Changing the selected
 - **Worker distribution** groups each coordinator's active workers by their child start module. The busiest row fills its bar. Share uses the cluster worker total as its denominator.
 - **Worker types** gives exact module counts per coordinator. The page never requests keys, PIDs, child arguments or snapshots of worker state.
 
-A coordinator that times out appears as unavailable. Totals then reflect responding members only. Disconnected BEAM nodes are invisible. If the selected node cannot supply metrics, the next refresh retries. This page shows current state. For history, attach a Telemetry reporter to the [Flock events](https://hexdocs.pm/ex_flock/telemetry.html).
+A coordinator that times out appears as unavailable. Totals then reflect responding members only. Disconnected BEAM nodes are invisible. If the selected node cannot supply metrics, the next refresh retries. This page shows current state. For history, attach a Telemetry reporter to the [Flock events](https://hexdocs.pm/flock_otp/telemetry.html).
 
 ## Development
 
