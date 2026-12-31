@@ -2,6 +2,8 @@
 
 # Flock LiveDashboard
 
+[![Hex version](https://img.shields.io/hexpm/v/flock_live_dashboard.svg)](https://hex.pm/packages/flock_live_dashboard)
+[![HexDocs](https://img.shields.io/badge/HexDocs-documentation-6942d6)](https://hexdocs.pm/flock_live_dashboard/)
 [![CI](https://github.com/ideia4it/flock_live_dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/ideia4it/flock_live_dashboard/actions/workflows/ci.yml)
 ![Coverage gate](https://img.shields.io/badge/coverage%20gate-100%25-268657)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/ideia4it/flock_live_dashboard/blob/main/LICENSE)
@@ -14,13 +16,13 @@ Captured from a running Phoenix LiveDashboard with three local BEAM nodes, Postg
 
 ## Installation
 
-The selected application node must provide `Flock.Metrics.snapshot/1`. The page uses the existing BEAM connection and opens no database connections. Before the first Hex release, add the Git dependencies to your Phoenix project:
+The selected application node must provide `Flock.Metrics.snapshot/1`. The page uses the existing BEAM connection and opens no database connections. Add both packages to your Phoenix project in `mix.exs` and run `mix deps.get`.
 
 ```elixir
 defp deps do
   [
-    {:flock, github: "ideia4it/flock", ref: "2032d8b503c3298bdd62f482a8e9dc88f5124926"},
-    {:flock_live_dashboard, github: "ideia4it/flock_live_dashboard", branch: "feat/cluster-page"}
+    {:flock, "~> 0.1.0"},
+    {:flock_live_dashboard, "~> 0.1.0"}
   ]
 end
 ```
@@ -52,7 +54,7 @@ Start the application and open **Flock** in LiveDashboard. Changing the selected
 - **Worker distribution** groups each coordinator's active workers by their child start module. The busiest row fills its bar. Share uses the cluster worker total as its denominator.
 - **Worker types** gives exact module counts per coordinator. The page never requests keys, PIDs, child arguments or snapshots of worker state.
 
-A coordinator that times out appears as unavailable. Totals then reflect responding members only. Disconnected BEAM nodes are invisible. If the selected node cannot supply metrics, the next refresh retries. This page shows current state. For history, attach a Telemetry reporter to the [Flock events](https://github.com/ideia4it/flock/blob/feat/telemetry/docs/telemetry.md).
+A coordinator that times out appears as unavailable. Totals then reflect responding members only. Disconnected BEAM nodes are invisible. If the selected node cannot supply metrics, the next refresh retries. This page shows current state. For history, attach a Telemetry reporter to the [Flock events](https://hexdocs.pm/flock/telemetry.html).
 
 ## Development
 
