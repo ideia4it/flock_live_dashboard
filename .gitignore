@@ -1,0 +1,9 @@
+/_build/
+/deps/
+/doc/
+/cover/
+/.elixir_ls/
+/*.tar
+/erl_crash.dump
+/assets/flock-*.png
+/cluster.html

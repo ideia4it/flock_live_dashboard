@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 219 975 818" role="img" aria-label="Flock">
+  <title>Flock</title>
+  <defs>
+    <linearGradient id="flock-wing" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6200b6"/>
+      <stop offset=".6" stop-color="#6500b8"/>
+      <stop offset="1" stop-color="#5e00ad"/>
+    </linearGradient>
+    <linearGradient id="flock-body" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#7068f8"/>
+      <stop offset="1" stop-color="#817afa"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#flock-body)" d="M298 1028 495 822 813 652 915 583 1105 653 943 679 792 890Z"/>
+  <path fill="#bd95ff" d="M298 1028 404 923 380 1005Z"/>
+  <path fill="#8427f5" d="M811 653 915 583 893 663 881 763Z"/>
+  <path fill="#450077" d="M404 923 495 821 846 705Z"/>
+  <path fill="url(#flock-wing)" d="M149 228 741 545 846 705 495 822Z"/>
+</svg>
